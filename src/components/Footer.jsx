@@ -73,15 +73,15 @@ const Footer = () => {
             <div className="space-y-2 text-sm text-slate-600 dark:text-gray-400">
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>contact@cloudiefy.com</span>
+                <span>info@cloudiefy.com</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+91 9009499992</span>
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4" />
-                <span>San Francisco, CA</span>
+                <span>Indore (M.P.), India</span>
               </div>
             </div>
           </div>
