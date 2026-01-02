@@ -1,0 +1,52 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "title": "DevOps & Platform Engineering",
+      "description": "CI/CD pipelines, infrastructure automation, container platforms, observability, and high-availability systems.",
+      "icon": "Settings",
+      "features": ["CI/CD Pipeline Automation", "Kubernetes & Container Orchestration", "Infrastructure as Code", "Monitoring & Observability", "High Availability Architecture"],
+      "color": "from-blue-600 to-blue-800"
+    },
+    {
+      "id": 2,
+      "title": "Cloud Engineering & AWS Migration",
+      "description": "Cloud transformation, application migration, cloud-native modernization, security hardening, and disaster recovery on AWS.",
+      "icon": "Cloud",
+      "features": ["Cloud Migration Strategy", "AWS Well-Architected Framework", "Security & Compliance", "Disaster Recovery Planning", "Cost Optimization"],
+      "color": "from-green-600 to-green-800"
+    },
+    {
+      "id": 3,
+      "title": "Source Control & Infrastructure Setup",
+      "description": "Repository governance, access controls, CI/CD frameworks, compliance-aligned workflows.",
+      "icon": "GitBranch",
+      "features": ["GitHub/GitLab Management", "Access Control & Permissions", "Branch Protection Policies", "Code Review Workflows", "Compliance Documentation"],
+      "color": "from-purple-600 to-purple-800"
+    },
+    {
+      "id": 4,
+      "title": "Cloud Cost Optimization (FinOps)",
+      "description": "Cost visibility, optimization strategies, governance models, and continuous financial control.",
+      "icon": "DollarSign",
+      "features": ["Cost Analysis & Reporting", "Resource Optimization", "Budget Management", "Financial Governance", "Automated Cost Controls"],
+      "color": "from-yellow-600 to-yellow-800"
+    },
+    {
+      "id": 5,
+      "title": "Business Automation",
+      "description": "Workflow automation, AI-powered agentic calls, social media automation, and digital operations.",
+      "icon": "Zap",
+      "features": ["Workflow Automation", "AI-Powered Agents", "Social Media Management", "Process Optimization", "Integration Services"],
+      "color": "from-red-600 to-red-800"
+    },
+    {
+      "id": 6,
+      "title": "Web & Application Development",
+      "description": "Secure, scalable web and mobile applications built with enterprise architecture standards.",
+      "icon": "Code",
+      "features": ["Enterprise Web Applications", "Mobile App Development", "API Development", "Security Implementation", "Scalable Architecture"],
+      "color": "from-indigo-600 to-indigo-800"
+    }
+  ]
+}

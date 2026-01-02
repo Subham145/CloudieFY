@@ -1,0 +1,58 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Sarah Chen",
+      "position": "CTO",
+      "company": "TechFlow Enterprises",
+      "quote": "Cloudiefy transformed our infrastructure into a scalable, secure platform. Their DevOps expertise reduced our deployment time by 75% while improving system reliability.",
+      "rating": 5,
+      "avatar": "SC"
+    },
+    {
+      "id": 2,
+      "name": "Michael Rodriguez",
+      "position": "VP of Engineering",
+      "company": "DataStream Solutions",
+      "quote": "The AWS migration managed by Cloudiefy was seamless. Their FinOps approach helped us reduce cloud costs by 40% while improving performance and security.",
+      "rating": 5,
+      "avatar": "MR"
+    },
+    {
+      "id": 3,
+      "name": "Jennifer Walsh",
+      "position": "Head of Digital Transformation",
+      "company": "Global Finance Corp",
+      "quote": "Cloudiefy's enterprise-grade approach to digital transformation exceeded our expectations. Their governance framework ensures compliance and operational excellence.",
+      "rating": 5,
+      "avatar": "JW"
+    },
+    {
+      "id": 4,
+      "name": "David Kim",
+      "position": "Chief Information Officer",
+      "company": "InnovateTech Inc",
+      "quote": "The automation solutions implemented by Cloudiefy have revolutionized our business processes. We're now able to scale operations without proportional cost increases.",
+      "rating": 5,
+      "avatar": "DK"
+    },
+    {
+      "id": 5,
+      "name": "Amanda Foster",
+      "position": "Director of Platform Engineering",
+      "company": "CloudScale Systems",
+      "quote": "Working with Cloudiefy on our platform engineering initiatives has been transformative. Their expertise in Kubernetes and observability is unmatched.",
+      "rating": 5,
+      "avatar": "AF"
+    },
+    {
+      "id": 6,
+      "name": "Robert Thompson",
+      "position": "Security Architect",
+      "company": "SecureBank Financial",
+      "quote": "Cloudiefy's security-first approach to cloud infrastructure gives us confidence in our compliance posture. Their threat detection capabilities are industry-leading.",
+      "rating": 5,
+      "avatar": "RT"
+    }
+  ]
+}

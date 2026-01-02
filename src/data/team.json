@@ -1,0 +1,64 @@
+{
+  "team": [
+    {
+      "id": 1,
+      "name": "Alexandra Stone",
+      "position": "Chief Executive Officer",
+      "bio": "Visionary leader with 15+ years in enterprise technology transformation. Former VP at major cloud providers.",
+      "expertise": ["Strategic Planning", "Enterprise Transformation", "Cloud Strategy"],
+      "avatar": "AS",
+      "linkedin": "https://linkedin.com/in/alexandra-stone",
+      "twitter": "https://twitter.com/alexandra_stone"
+    },
+    {
+      "id": 2,
+      "name": "Marcus Chen",
+      "position": "Chief Technology Officer",
+      "bio": "Architectural expert in distributed systems and DevOps. Led infrastructure for Fortune 500 companies.",
+      "expertise": ["System Architecture", "DevOps", "Cloud Engineering"],
+      "avatar": "MC",
+      "linkedin": "https://linkedin.com/in/marcus-chen",
+      "twitter": "https://twitter.com/marcus_chen"
+    },
+    {
+      "id": 3,
+      "name": "Sofia Rodriguez",
+      "position": "VP of Product Engineering",
+      "bio": "Product-focused engineer with expertise in SaaS platform development and user experience design.",
+      "expertise": ["Product Strategy", "SaaS Architecture", "UX Design"],
+      "avatar": "SR",
+      "linkedin": "https://linkedin.com/in/sofia-rodriguez",
+      "twitter": "https://twitter.com/sofia_rodriguez"
+    },
+    {
+      "id": 4,
+      "name": "James Thompson",
+      "position": "Head of DevOps & Platform",
+      "bio": "Automation specialist with deep expertise in CI/CD, Kubernetes, and infrastructure as code.",
+      "expertise": ["Platform Engineering", "Kubernetes", "Infrastructure Automation"],
+      "avatar": "JT",
+      "linkedin": "https://linkedin.com/in/james-thompson",
+      "twitter": "https://twitter.com/james_thompson"
+    },
+    {
+      "id": 5,
+      "name": "Emily Foster",
+      "position": "Director of Cloud Security",
+      "bio": "Security architect with certifications in AWS, Azure, and GCP. Specializes in zero-trust architecture.",
+      "expertise": ["Cloud Security", "Zero Trust", "Compliance"],
+      "avatar": "EF",
+      "linkedin": "https://linkedin.com/in/emily-foster",
+      "twitter": "https://twitter.com/emily_foster"
+    },
+    {
+      "id": 6,
+      "name": "David Park",
+      "position": "Senior Cloud Architect",
+      "bio": "Multi-cloud specialist with expertise in AWS, Azure, and GCP. Former Solutions Architect at major cloud providers.",
+      "expertise": ["Multi-cloud Architecture", "AWS", "Azure", "GCP"],
+      "avatar": "DP",
+      "linkedin": "https://linkedin.com/in/david-park",
+      "twitter": "https://twitter.com/david_park"
+    }
+  ]
+}
