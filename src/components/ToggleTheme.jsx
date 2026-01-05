@@ -14,20 +14,13 @@ const ToggleTheme = ({
   const [isDark, setIsDark] = useState(false)
   const buttonRef = useRef(null)
 
+  /* Sync theme on load */
   useEffect(() => {
-    const updateTheme = () => {
-      setIsDark(document.documentElement.classList.contains("dark"))
-    }
+    const saved = localStorage.getItem("theme")
+    const shouldDark = saved === "dark"
 
-    updateTheme()
-
-    const observer = new MutationObserver(updateTheme)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    })
-
-    return () => observer.disconnect()
+    document.documentElement.classList.toggle("dark", shouldDark)
+    setIsDark(shouldDark)
   }, [])
 
   const toggleTheme = useCallback(async () => {
@@ -35,39 +28,38 @@ const ToggleTheme = ({
 
     await document.startViewTransition(() => {
       flushSync(() => {
-        const newTheme = !isDark
-        setIsDark(newTheme)
-        document.documentElement.classList.toggle("dark")
-        localStorage.setItem("theme", newTheme ? "dark" : "light")
+        const next = !isDark
+        setIsDark(next)
+        document.documentElement.classList.toggle("dark", next)
+        localStorage.setItem("theme", next ? "dark" : "light")
       })
     }).ready
 
-    const { top, left, width, height } =
+    if (animationType !== "circle-spread") return
+
+    const { left, top, width, height } =
       buttonRef.current.getBoundingClientRect()
 
     const x = left + width / 2
     const y = top + height / 2
-
-    const maxRadius = Math.hypot(
+    const radius = Math.hypot(
       Math.max(left, window.innerWidth - left),
       Math.max(top, window.innerHeight - top)
     )
 
-    if (animationType === "circle-spread") {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${maxRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration,
-          easing: "ease-in-out",
-          pseudoElement: "::view-transition-new(root)",
-        }
-      )
-    }
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration,
+        easing: "ease-in-out",
+        pseudoElement: "::view-transition-new(root)",
+      }
+    )
   }, [isDark, duration, animationType])
 
   return (
@@ -82,20 +74,16 @@ const ToggleTheme = ({
         )}
         {...props}
       >
-        {isDark ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
+        {isDark ? <Sun size={22} /> : <Moon size={22} />}
       </button>
 
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            ::view-transition-old(root),
-            ::view-transition-new(root) {
-              animation: none;
-              mix-blend-mode: normal;
-            }
-          `,
-        }}
-      />
+      <style>{`
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+          mix-blend-mode: normal;
+        }
+      `}</style>
     </>
   )
 }
