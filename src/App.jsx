@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -8,15 +9,21 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
 
+import SmoothCursor from './components/SmoothCursor';
+
 function App() {
   return (
     <Router>
+      {/* Smooth Cursor */}
+      <SmoothCursor />
+
       <div className="min-h-screen bg-dark-bg text-text-light">
         <Navbar />
+
         <AnimatePresence mode="wait">
           <Routes>
-            <Route 
-              path="/" 
+            <Route
+              path="/"
               element={
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -26,10 +33,11 @@ function App() {
                 >
                   <Home />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/services" 
+
+            <Route
+              path="/services"
               element={
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -39,10 +47,11 @@ function App() {
                 >
                   <Services />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/about" 
+
+            <Route
+              path="/about"
               element={
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -52,10 +61,11 @@ function App() {
                 >
                   <About />
                 </motion.div>
-              } 
+              }
             />
-            <Route 
-              path="/contact" 
+
+            <Route
+              path="/contact"
               element={
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -65,10 +75,11 @@ function App() {
                 >
                   <Contact />
                 </motion.div>
-              } 
+              }
             />
           </Routes>
         </AnimatePresence>
+
         <Footer />
       </div>
     </Router>

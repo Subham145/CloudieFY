@@ -28,7 +28,7 @@ const Services = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-dark-bg text-slate-900 dark:text-white overflow-hidden pt-20">
+    <div className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white pt-20 transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-20">
         <motion.div

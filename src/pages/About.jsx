@@ -4,23 +4,6 @@ import { ArrowRight, Target, Users, Zap, Award, Code, Shield, MessageSquare } fr
 import { Link } from 'react-router-dom';
 
 const About = () => {
-  const teamMembers = [
-    {
-      name: 'Sujal rathore',
-      role: 'Founder & Marketing Head',
-      bio: 'With 1+ years of experience in enterprise cloud solutions, Sujal leads CloudieFY\'s strategic vision.'
-    },
-    {
-      name: 'Hanuman Jogi',
-      role: 'Technical Lead',
-      bio: 'Experienced in designing scalable cloud architectures and optimizing cloud costs for enterprise clients.'
-    },
-    {
-      name: 'Harsh Sen',
-      role: 'Senior Cloud Engineer',
-      bio: 'Specializing in DevOps and infrastructure automation with proven expertise across AWS and Kubernetes.'
-    }
-  ];
 
   const values = [
     { icon: Target, title: 'Mission-Driven', description: 'Delivering enterprise solutions that create measurable business impact.' },
