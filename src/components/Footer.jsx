@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import AnimatedLogo from "./AnimatedLogo";
+
 import {
   ArrowUpRight,
   Mail,
@@ -105,33 +107,16 @@ const Footer = () => {
 
           <div>
 
-            {/* Badge */}
+            {/* Animated Logo */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="
-                inline-flex
-                items-center
-                gap-2
-                px-5
-                py-2
-                rounded-full
-                bg-white/90
-                dark:bg-white/[0.05]
-                border
-                border-slate-100
-                dark:border-white/10
-                backdrop-blur-xl
-                mb-8
-                shadow-lg
-              "
+              className="mb-10"
             >
-              <div className="w-2 h-2 rounded-full bg-[#ea005a]" />
-
-              <span className="text-sm font-semibold tracking-[3px] uppercase text-[#ea005a]">
-                CloudieFY
-              </span>
+              <div className="scale-125 origin-left">
+                <AnimatedLogo />
+              </div>
             </motion.div>
 
             {/* Heading */}
