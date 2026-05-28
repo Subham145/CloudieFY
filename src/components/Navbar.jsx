@@ -2,10 +2,11 @@ import React from "react";
 import { useLocation, Link } from "react-router-dom";
 import MorphingNavigation from "./MorphingNavigation";
 import ToggleTheme from "./ToggleTheme";
-
+import AnimatedLogo from "./AnimatedLogo";
 const navLinks = [
   { id: "home", label: "Home", href: "/" },
   { id: "services", label: "Services", href: "/services" },
+  { id: "portfolio", label: "Portfolio", href: "/portfolio" },
   { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },
 ];
@@ -18,19 +19,9 @@ const Navbar = () => {
       {/* ================= LOGO SECTION (TOP LEFT) ================= */}
       {/* Added 'fixed' and z-index to ensure it stays on top of the background */}
       <div className="fixed top-6 left-6 z-[60]">
-        <Link to="/" className="flex items-center space-x-2 group">
-          <img 
-            src="/logo.png"
-            alt="Cloudiefy Logo" 
-            className="h-8 w-auto object-contain transition-all duration-300 dark:invert"
-          />
-          {/* Fix: Ensure text is 'slate-900' in light and white/light in dark. 
-             Changed 'dark:text-text-light' to 'dark:text-white' for standard safety.
-          */}
-          <span className="text-xl font-bold text-slate-900 dark:text-white">
-            Cloudie<span className="text-[#ea005a]">FY</span>
-          </span>
-        </Link>
+       <Link to="/">
+  <AnimatedLogo />
+</Link>
       </div>
 
       {/* ================= THEME TOGGLE + CTA (TOP RIGHT) ================= */}
@@ -38,18 +29,43 @@ const Navbar = () => {
         <ToggleTheme animationType="circle-spread" />
         <Link
           to="/contact"
-          className="
-            bg-[#ea005a]
-            text-white
-            px-5 py-2.5
-            rounded-xl
-            font-semibold
-            shadow-lg
-            hover:shadow-[#ea005a]/20
-            hover:scale-105
-            transition-all
-            active:scale-95
-          "
+         className="
+  relative
+  overflow-hidden
+
+  bg-[#ea005a]
+  text-white
+
+  px-6
+  py-3
+
+  rounded-2xl
+  font-semibold
+
+  shadow-[0_15px_50px_rgba(234,0,90,0.35)]
+
+  hover:shadow-[0_20px_60px_rgba(234,0,90,0.45)]
+  hover:scale-105
+
+  transition-all
+  duration-300
+
+  active:scale-95
+
+  before:absolute
+  before:top-0
+  before:left-[-120%]
+  before:w-full
+  before:h-full
+  before:bg-gradient-to-r
+  before:from-transparent
+  before:via-white/20
+  before:to-transparent
+  before:transition-all
+  before:duration-700
+
+  hover:before:left-[120%]
+"
         >
           Get Started
         </Link>
@@ -58,7 +74,7 @@ const Navbar = () => {
       {/* ================= MORPHING NAV (CENTER) ================= */}
       <MorphingNavigation
         links={navLinks}
-        theme="glass"
+        theme="minimal"
         enablePageBlur
         scrollThreshold={120}
         enableSmoothTransitions={false}

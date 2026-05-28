@@ -2,57 +2,57 @@
   "testimonials": [
     {
       "id": 1,
-      "name": "Sarah Chen",
-      "position": "CTO",
-      "company": "TechFlow Enterprises",
-      "quote": "Cloudiefy transformed our infrastructure into a scalable, secure platform. Their DevOps expertise reduced our deployment time by 75% while improving system reliability.",
+      "name": "Aditi Goyal",
+      "position": "Founder",
+      "company": "Club Tara",
+      "quote": "Amazing experience working with CloudieFY. Their Shopify development and support quality was excellent.",
       "rating": 5,
-      "avatar": "SC"
+      "avatar": "AG"
     },
     {
       "id": 2,
-      "name": "Michael Rodriguez",
-      "position": "VP of Engineering",
-      "company": "DataStream Solutions",
-      "quote": "The AWS migration managed by Cloudiefy was seamless. Their FinOps approach helped us reduce cloud costs by 40% while improving performance and security.",
+      "name": "Pareek Group",
+      "position": "Management",
+      "company": "Pareek Group",
+      "quote": "CloudieFY helped us streamline our operations with a powerful management system. Highly professional and responsive.",
       "rating": 5,
-      "avatar": "MR"
+      "avatar": "PG"
     },
     {
       "id": 3,
-      "name": "Jennifer Walsh",
-      "position": "Head of Digital Transformation",
-      "company": "Global Finance Corp",
-      "quote": "Cloudiefy's enterprise-grade approach to digital transformation exceeded our expectations. Their governance framework ensures compliance and operational excellence.",
+      "name": "Sahil Bhandari",
+      "position": "CEO",
+      "company": "Arihant Collection",
+      "quote": "Professional design, fast delivery, and great communication throughout the project. Exceeded our expectations.",
       "rating": 5,
-      "avatar": "JW"
+      "avatar": "SB"
     },
     {
       "id": 4,
-      "name": "David Kim",
-      "position": "Chief Information Officer",
-      "company": "InnovateTech Inc",
-      "quote": "The automation solutions implemented by Cloudiefy have revolutionized our business processes. We're now able to scale operations without proportional cost increases.",
+      "name": "Sumit Business",
+      "position": "Owner",
+      "company": "PrinterWala Indore",
+      "quote": "Our online sales improved significantly after the new e-commerce platform. Great ROI on our investment.",
       "rating": 5,
-      "avatar": "DK"
+      "avatar": "SB"
     },
     {
       "id": 5,
-      "name": "Amanda Foster",
-      "position": "Director of Platform Engineering",
-      "company": "CloudScale Systems",
-      "quote": "Working with Cloudiefy on our platform engineering initiatives has been transformative. Their expertise in Kubernetes and observability is unmatched.",
+      "name": "Rajesh Pal Ji",
+      "position": "Founder",
+      "company": "MobiMart India",
+      "quote": "Highly recommended for custom software and business websites. CloudieFY is truly committed to client success.",
       "rating": 5,
-      "avatar": "AF"
+      "avatar": "RP"
     },
     {
       "id": 6,
-      "name": "Robert Thompson",
-      "position": "Security Architect",
-      "company": "SecureBank Financial",
-      "quote": "Cloudiefy's security-first approach to cloud infrastructure gives us confidence in our compliance posture. Their threat detection capabilities are industry-leading.",
+      "name": "Yogesh Kumar",
+      "position": "Director",
+      "company": "Bhoomi Crop Chemicals",
+      "quote": "Beautiful portfolio website with excellent SEO optimization. Our business visibility improved tremendously.",
       "rating": 5,
-      "avatar": "RT"
+      "avatar": "YK"
     }
   ]
 }

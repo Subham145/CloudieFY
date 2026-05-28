@@ -2,51 +2,83 @@
   "services": [
     {
       "id": 1,
-      "title": "DevOps & Platform Engineering",
-      "description": "CI/CD pipelines, infrastructure automation, container platforms, observability, and high-availability systems.",
-      "icon": "Settings",
-      "features": ["CI/CD Pipeline Automation", "Kubernetes & Container Orchestration", "Infrastructure as Code", "Monitoring & Observability", "High Availability Architecture"],
+      "title": "Static & Dynamic Websites",
+      "description": "Custom-built websites from scratch. Fully responsive, fast-loading, and SEO-optimized for maximum visibility.",
+      "icon": "Globe",
+      "features": ["Responsive Design", "SEO Optimization", "Fast Performance", "Modern UI/UX", "Easy Maintenance"],
       "color": "from-blue-600 to-blue-800"
     },
     {
       "id": 2,
-      "title": "Cloud Engineering & AWS Migration",
-      "description": "Cloud transformation, application migration, cloud-native modernization, security hardening, and disaster recovery on AWS.",
-      "icon": "Cloud",
-      "features": ["Cloud Migration Strategy", "AWS Well-Architected Framework", "Security & Compliance", "Disaster Recovery Planning", "Cost Optimization"],
-      "color": "from-green-600 to-green-800"
-    },
-    {
-      "id": 3,
-      "title": "Source Control & Infrastructure Setup",
-      "description": "Repository governance, access controls, CI/CD frameworks, compliance-aligned workflows.",
-      "icon": "GitBranch",
-      "features": ["GitHub/GitLab Management", "Access Control & Permissions", "Branch Protection Policies", "Code Review Workflows", "Compliance Documentation"],
+      "title": "Online Customized Software",
+      "description": "Tailored software solutions built specifically for your business needs. Scalable, secure, and production-ready.",
+      "icon": "Code",
+      "features": ["Custom Development", "Cloud-Based", "Secure & Scalable", "Real-time Analytics", "API Integration"],
       "color": "from-purple-600 to-purple-800"
     },
     {
+      "id": 3,
+      "title": "Shopify & WordPress Websites",
+      "description": "Professional e-commerce stores powered by Shopify or WordPress. Setup, customization, and optimization included.",
+      "icon": "ShoppingCart",
+      "features": ["Store Setup", "Theme Customization", "Payment Integration", "Inventory Management", "SEO Ready"],
+      "color": "from-green-600 to-green-800"
+    },
+    {
       "id": 4,
-      "title": "Cloud Cost Optimization (FinOps)",
-      "description": "Cost visibility, optimization strategies, governance models, and continuous financial control.",
-      "icon": "DollarSign",
-      "features": ["Cost Analysis & Reporting", "Resource Optimization", "Budget Management", "Financial Governance", "Automated Cost Controls"],
-      "color": "from-yellow-600 to-yellow-800"
+      "title": "Mobile Apps (Android & iOS)",
+      "description": "Native and cross-platform mobile applications for iOS and Android. Fully functional and ready for app stores.",
+      "icon": "Smartphone",
+      "features": ["iOS Development", "Android Development", "Cross-Platform", "App Store Ready", "Push Notifications"],
+      "color": "from-cyan-600 to-cyan-800"
     },
     {
       "id": 5,
-      "title": "Business Automation",
-      "description": "Workflow automation, AI-powered agentic calls, social media automation, and digital operations.",
-      "icon": "Zap",
-      "features": ["Workflow Automation", "AI-Powered Agents", "Social Media Management", "Process Optimization", "Integration Services"],
-      "color": "from-red-600 to-red-800"
+      "title": "SEO Optimization",
+      "description": "Comprehensive SEO services to boost your online visibility and organic traffic. Proven strategies and monthly reports.",
+      "icon": "TrendingUp",
+      "features": ["Keyword Research", "On-Page SEO", "Technical SEO", "Link Building", "Monthly Reports"],
+      "color": "from-orange-600 to-orange-800"
     },
     {
       "id": 6,
-      "title": "Web & Application Development",
-      "description": "Secure, scalable web and mobile applications built with enterprise architecture standards.",
-      "icon": "Code",
-      "features": ["Enterprise Web Applications", "Mobile App Development", "API Development", "Security Implementation", "Scalable Architecture"],
+      "title": "ERP & CRM Development",
+      "description": "Enterprise Resource Planning and Customer Relationship Management systems. Automate and streamline your business operations.",
+      "icon": "Database",
+      "features": ["Custom ERP", "CRM Systems", "Data Management", "Workflow Automation", "Real-time Reporting"],
+      "color": "from-red-600 to-red-800"
+    },
+    {
+      "id": 7,
+      "title": "Digital Marketing",
+      "description": "Complete digital marketing solutions. Social media, email campaigns, content creation, and online advertising.",
+      "icon": "Megaphone",
+      "features": ["Social Media Marketing", "Email Campaigns", "Content Creation", "PPC Advertising", "Analytics"],
+      "color": "from-pink-600 to-pink-800"
+    },
+    {
+      "id": 8,
+      "title": "VPS Deployment & Cloud Hosting",
+      "description": "Secure, reliable, and scalable hosting solutions. VPS setup, management, and 24/7 monitoring included.",
+      "icon": "Cloud",
+      "features": ["VPS Setup", "Cloud Hosting", "SSL Certificate", "Daily Backups", "24/7 Monitoring"],
       "color": "from-indigo-600 to-indigo-800"
+    },
+    {
+      "id": 9,
+      "title": "Payment Gateway Integration",
+      "description": "Seamless payment processing integration. Razorpay, PhonePe, Stripe, and other major gateways supported.",
+      "icon": "CreditCard",
+      "features": ["Razorpay Integration", "PhonePe", "Stripe", "Multiple Currencies", "Secure Transactions"],
+      "color": "from-yellow-600 to-yellow-800"
+    },
+    {
+      "id": 10,
+      "title": "E-Commerce Development",
+      "description": "Full-featured e-commerce platforms. Product management, checkout, inventory, and marketing tools included.",
+      "icon": "Package",
+      "features": ["Product Management", "Checkout System", "Inventory Tracking", "Order Management", "Customer Reviews"],
+      "color": "from-teal-600 to-teal-800"
     }
   ]
 }

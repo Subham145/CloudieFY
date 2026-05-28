@@ -21,8 +21,10 @@ const SmoothCursor = ({
 
       const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
 
-      x.set(e.clientX);
-      y.set(e.clientY);
+      // Use clientX and clientY which are viewport-relative
+      // Add window scroll offset to get absolute position
+      x.set(e.clientX + window.scrollX);
+      y.set(e.clientY + window.scrollY);
       rotate.set(angle);
 
       lastPos.current = { x: e.clientX, y: e.clientY };
@@ -46,7 +48,7 @@ const SmoothCursor = ({
         top: y,
         rotate,
       }}
-      className="fixed z-[9999] pointer-events-none"
+      className="fixed z-[9999] pointer-events-none will-change-transform"
     >
       {/* Arrow SVG */}
       <svg

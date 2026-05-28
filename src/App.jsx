@@ -1,88 +1,122 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from "react";
 
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import Services from './pages/Services';
-import About from './pages/About';
-import Contact from './pages/Contact';
+import {
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 
-import SmoothCursor from './components/SmoothCursor';
+import { AnimatePresence } from "framer-motion";
+/* ================= COMPONENTS ================= */
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import SmoothCursor from "./components/SmoothCursor";
+import ChatBot from "./components/ChatBot";
+import InteractiveGridBackground from "./components/InteractiveGridBackground";
+
+
+/* ================= PAGES ================= */
+
+import Home from "./pages/Home";
+import Services from "./pages/Services";
+import Portfolio from "./pages/Portfolio";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+
+/* ================= ROUTES ================= */
+
+const AnimatedRoutes = () => {
+
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+
+      <Routes
+        location={location}
+        key={location.pathname}
+      >
+
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/services"
+          element={<Services />}
+        />
+
+        <Route
+          path="/portfolio"
+          element={<Portfolio />}
+        />
+
+        <Route
+          path="/about"
+          element={<About />}
+        />
+
+        <Route
+          path="/contact"
+          element={<Contact />}
+        />
+
+      </Routes>
+
+    </AnimatePresence>
+  );
+};
+
+/* ================= APP ================= */
 
 function App() {
+
   return (
-    <Router>
+    <>
+
+      {/* Scroll Top */}
+      <ScrollToTop />
+
       {/* Smooth Cursor */}
       <SmoothCursor />
 
-      <div className="min-h-screen bg-dark-bg text-text-light">
-        <Navbar />
+      {/* Main Wrapper */}
+      <div
+        className="
+          relative
+          min-h-screen
+          bg-white
+          dark:bg-[#050505]
+          text-slate-900
+          dark:text-white
+          overflow-hidden
+        "
+      >
 
-        <AnimatePresence mode="wait">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Home />
-                </motion.div>
-              }
-            />
+        {/* Floating Background */}
+        <InteractiveGridBackground />
+        
 
-            <Route
-              path="/services"
-              element={
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Services />
-                </motion.div>
-              }
-            />
+        {/* ChatBot */}
+        <ChatBot />
 
-            <Route
-              path="/about"
-              element={
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <About />
-                </motion.div>
-              }
-            />
+        {/* Actual Website Content */}
+        <div className="relative z-10">
 
-            <Route
-              path="/contact"
-              element={
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Contact />
-                </motion.div>
-              }
-            />
-          </Routes>
-        </AnimatePresence>
+          {/* Navbar */}
+          <Navbar />
 
-        <Footer />
+          {/* Pages */}
+          <AnimatedRoutes />
+
+          {/* Footer */}
+          <Footer />
+
+        </div>
+
       </div>
-    </Router>
+
+    </>
   );
 }
 

@@ -1,0 +1,144 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Club Tara",
+      "client": "Aditi Goyal",
+      "category": "Shopify E-Commerce Website",
+      "description": "Premium fashion e-commerce store with custom Shopify theme and optimized shopping experience.",
+      "techStack": ["Shopify", "Liquid", "React"],
+      "url": "https://clubtara.in/",
+      "image": "/projects/Clubtara.png"
+    },
+    {
+      "id": 2,
+      "name": "Galaxy Store IG",
+      "client": "Yash Rathore",
+      "category": "Shopify E-Commerce Website",
+      "description": "Mobile accessories e-commerce platform with Instagram integration and product automation.",
+      "techStack": ["Shopify", "React", "Firebase"],
+      "url": "https://galaxystoreig.com/",
+      "image": "/projects/GalaxyStore.png"
+    },
+    {
+      "id": 3,
+      "name": "Pareek Group",
+      "client": "Pareek Group",
+      "category": "Online Management Software",
+      "description": "Comprehensive business management and inventory software for operational efficiency.",
+      "techStack": ["React", "Node.js", "MongoDB", "Express"],
+      "url": "https://pareekgroup.in/",
+      "image": "/projects/quotify.png"
+    },
+    {
+      "id": 4,
+      "name": "Arihant Collection",
+      "client": "Sahil Bhandari",
+      "category": "Inventory Management Software",
+      "description": "Advanced inventory and order management system designed for retail businesses.",
+      "techStack": ["MERN Stack", "Redux", "MySQL"],
+      "url": "https://arihantcollection.tech/",
+      "image": "/projects/Arihant.png"
+    },
+    {
+      "id": 5,
+      "name": "PrinterWala Indore",
+      "client": "Sumit Business",
+      "category": "MERN E-Commerce Website",
+      "description": "Full-stack printing services e-commerce platform with modern ordering workflow.",
+      "techStack": ["React", "Node.js", "MongoDB", "Stripe"],
+      "url": "https://printerwalaindore.com/",
+      "image": "/projects/PrinterEcomm.png"
+    },
+    {
+      "id": 6,
+      "name": "Policy Pioneer Insurance",
+      "client": "Atar Kureshi",
+      "category": "Insurance Business Website",
+      "description": "Professional insurance services website with inquiry forms and quote management.",
+      "techStack": ["WordPress", "PHP", "JavaScript"],
+      "url": "https://policypioneerinsurance.com/",
+      "image": "/projects/Insurance.png"
+    },
+    {
+      "id": 7,
+      "name": "Creation Design Studio",
+      "client": "Rahul Prasad Dubey",
+      "category": "Portfolio Website",
+      "description": "Creative portfolio website showcasing design work and agency branding.",
+      "techStack": ["React", "Tailwind CSS", "Framer Motion"],
+      "url": "https://www.creationdesignstudio.in/",
+      "image": "/projects/Creationdesign.png"
+    },
+    {
+      "id": 8,
+      "name": "MobiMart India",
+      "client": "Rajesh Pal Ji",
+      "category": "Mobile App & E-Commerce Website",
+      "description": "Mobile devices e-commerce platform integrated with mobile application services.",
+      "techStack": ["React", "React Native", "Firebase"],
+      "url": "https://mobimartindia.com/",
+      "image": "/projects/Mobimart.png"
+    },
+    {
+      "id": 9,
+      "name": "Apna Ghar Loans",
+      "client": "Mukund Kumar",
+      "category": "WordPress Loan Website",
+      "description": "Finance and loan services website with lead generation and inquiry management.",
+      "techStack": ["WordPress", "PHP", "MySQL"],
+      "url": "https://apnagharloans.in/",
+      "image": "/projects/apnaGhar.png"
+    },
+    {
+      "id": 10,
+      "name": "Nishi World",
+      "client": "Manoj Tiwari",
+      "category": "MERN E-Commerce Website",
+      "description": "Fashion e-commerce platform with modern product filtering and user experience.",
+      "techStack": ["MERN Stack", "Stripe", "AWS"],
+      "url": "https://nishiworld.in/",
+      "image": "/projects/Nishiworld.png"
+    },
+    {
+      "id": 11,
+      "name": "Bhoomi Crop Chemicals",
+      "client": "Yogesh Kumar",
+      "category": "Agriculture Portfolio Website",
+      "description": "Agricultural products and chemical company showcase website.",
+      "techStack": ["WordPress", "React", "Tailwind CSS"],
+      "url": "https://www.bhoomicropchemicals.com/",
+      "image": "/projects/bhoomiCrop.png"
+    },
+    {
+      "id": 12,
+      "name": "Radio Worldwide",
+      "client": "N K Patil",
+      "category": "Online Radio Platform",
+      "description": "Streaming radio platform with live channels and entertainment features.",
+      "techStack": ["React", "Node.js", "WebSocket", "Redis"],
+      "url": "https://radioworldwide.in/",
+      "image": "/projects/RadioWorld.png"
+    },
+    {
+      "id": 13,
+      "name": "Standard Petro",
+      "client": "Rajesh Arkhel",
+      "category": "Business Portfolio Website",
+      "description": "Petroleum business profile website with product and services showcase.",
+      "techStack": ["WordPress", "PHP", "WooCommerce"],
+      "url": "https://standardpetro.in/",
+      "image": "/projects/StandardPetro.png"
+    },
+    {
+      "id": 14,
+      "name": "The Petro Shop",
+      "client": "Petroleum Business",
+      "category": "Petroleum E-Commerce Website",
+      "description": "Petroleum products e-commerce platform with bulk ordering functionality.",
+      "techStack": ["MERN Stack", "Razorpay", "AWS"],
+      "url": "https://thepetroshop.com/",
+      "image": "/projects/petroshop.png"
+    }
+  ]
+}

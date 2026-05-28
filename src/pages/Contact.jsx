@@ -9,8 +9,7 @@ import {
   MessageCircle,
   CheckCircle,
   Linkedin,
-  Twitter,
-  Github
+  MessageSquare
 } from 'lucide-react';
 
 const Contact = () => {
@@ -43,10 +42,10 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, title: 'Email Us', primary: 'info@cloudiefy.com', secondary: 'sales@cloudiefy.com', description: 'Get in touch for consultations and support' },
-    { icon: Phone, title: 'Call Us', primary: '+91 9009499992', description: '24/7 enterprise support available' },
-    { icon: MapPin, title: 'Visit Us', primary: 'Indore (M.P.), India', description: 'Global presence, local expertise' },
-    { icon: Clock, title: 'Business Hours', primary: 'Mon - Fri: 8:00 AM - 6:00 PM PST', secondary: 'Emergency: 24/7', description: 'Enterprise support when you need it' }
+    { icon: Mail, title: 'Email Us', primary: 'cloudiefyy@gmail.com', description: 'Get in touch for consultations and support' },
+    { icon: Phone, title: 'Call Us', primary: '7223039329', secondary: '9009499992', description: '24/7 customer support available' },
+    { icon: MapPin, title: 'Visit Us', primary: '108, Orange Business Park, Bhawarkua, Indore, Madhya Pradesh - 452001', description: 'Located in the heart of Indore' },
+    { icon: Clock, title: 'Business Hours', primary: 'Mon - Sat: 9:00 AM - 6:00 PM IST', secondary: 'Emergency: 24/7', description: 'Always available for your needs' }
   ];
 
   // Refined Input Style for perfect Light/Dark visibility
@@ -165,11 +164,15 @@ const Contact = () => {
       <section className="py-20 border-t border-slate-100 dark:border-slate-800 text-center">
         <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-10">Connect With <span className="text-[#ea005a]">Us</span></h2>
         <div className="flex justify-center space-x-6">
-          {[Linkedin, Twitter, Github].map((Icon, i) => (
-            <a key={i} href="#" className="p-4 bg-slate-50 dark:bg-[#111111] rounded-full text-slate-400 hover:text-[#ea005a] hover:bg-[#ea005a]/10 transition-all">
-              <Icon size={24} />
-            </a>
-          ))}
+          <a href="https://wa.me/917223039329" target="_blank" rel="noopener noreferrer" className="p-4 bg-slate-50 dark:bg-[#111111] rounded-full text-slate-400 hover:text-[#25D366] hover:bg-[#25D366]/10 transition-all" title="WhatsApp">
+            <MessageSquare size={24} />
+          </a>
+          <a href="https://linkedin.com/company/cloudiefy" target="_blank" rel="noopener noreferrer" className="p-4 bg-slate-50 dark:bg-[#111111] rounded-full text-slate-400 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-all" title="LinkedIn">
+            <Linkedin size={24} />
+          </a>
+          <a href="mailto:cloudiefyy@gmail.com" className="p-4 bg-slate-50 dark:bg-[#111111] rounded-full text-slate-400 hover:text-[#ea005a] hover:bg-[#ea005a]/10 transition-all" title="Email">
+            <Mail size={24} />
+          </a>
         </div>
       </section>
     </div>

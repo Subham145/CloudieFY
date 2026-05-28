@@ -1,17 +1,36 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Settings, Cloud, GitBranch, DollarSign, Zap, Code, CheckCircle } from 'lucide-react';
+import { 
+  ArrowRight, 
+  Globe, 
+  Code, 
+  ShoppingCart, 
+  Smartphone, 
+  TrendingUp, 
+  Database, 
+  Megaphone, 
+  Cloud, 
+  CreditCard, 
+  Package, 
+  CheckCircle,
+  DollarSign
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import servicesData from '../data/services.json';
 
 const Services = () => {
   const iconMap = {
-    Settings: Settings,
+    Globe: Globe,
+    Code: Code,
+    ShoppingCart: ShoppingCart,
+    Smartphone: Smartphone,
+    TrendingUp: TrendingUp,
+    Database: Database,
+    Megaphone: Megaphone,
     Cloud: Cloud,
-    GitBranch: GitBranch,
-    DollarSign: DollarSign,
-    Zap: Zap,
-    Code: Code
+    CreditCard: CreditCard,
+    Package: Package,
+    DollarSign: DollarSign
   };
 
   const containerVariants = {
@@ -31,16 +50,80 @@ const Services = () => {
     <div className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white pt-20 transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-20">
-        <motion.div
-          animate={{ y: [0, 50, 0], x: [0, 30, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 right-0 w-96 h-96 bg-gradient-to-br from-[#ea005a] via-red-500 to-orange-500 rounded-full mix-blend-multiply filter blur-3xl opacity-25"
-        />
-        <motion.div
-          animate={{ y: [50, 0, 50], x: [-30, 0, -30], rotate: [-5, 0, -5] }}
-          transition={{ duration: 15, repeat: Infinity, delay: 2, ease: "easeInOut" }}
-          className="absolute -bottom-32 left-0 w-96 h-96 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"
-        />
+       {/* Premium Background */}
+<div className="absolute inset-0 -z-10 overflow-hidden">
+
+  {/* Soft Base Gradient */}
+  <div className="
+    absolute
+    inset-0
+    bg-gradient-to-br
+    from-white
+    via-[#fff7fb]
+    to-[#fdf2f8]
+    dark:from-[#0a0a0a]
+    dark:via-[#111111]
+    dark:to-[#140811]
+  " />
+
+  {/* Pink Glow */}
+  <motion.div
+    animate={{
+      y: [0, 30, 0],
+      x: [0, 20, 0],
+    }}
+    transition={{
+      duration: 12,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="
+      absolute
+      top-[-150px]
+      right-[-120px]
+      w-[500px]
+      h-[500px]
+      bg-[#ea005a]/20
+      rounded-full
+      blur-3xl
+    "
+  />
+
+  {/* Purple Glow */}
+  <motion.div
+    animate={{
+      y: [20, 0, 20],
+      x: [-20, 0, -20],
+    }}
+    transition={{
+      duration: 14,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="
+      absolute
+      bottom-[-180px]
+      left-[-120px]
+      w-[450px]
+      h-[450px]
+      bg-violet-500/15
+      rounded-full
+      blur-3xl
+    "
+  />
+
+  {/* Grid Overlay */}
+  <div
+    className="
+      absolute
+      inset-0
+      opacity-[0.03]
+      dark:opacity-[0.05]
+      bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)]
+      bg-[size:60px_60px]
+    "
+  />
+</div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: "easeOut" }}>
@@ -50,8 +133,8 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="text-6xl md:text-7xl font-bold mb-6 leading-tight"
             >
-              Comprehensive Cloud<br />
-              <span className="text-[#ea005a]">Solutions & Services</span>
+              Professional Digital<br />
+              <span className="text-[#ea005a]">Solutions for Your Business</span>
             </motion.h1>
 
             <motion.p
@@ -60,7 +143,7 @@ const Services = () => {
               transition={{ delay: 0.5, duration: 0.8 }}
               className="text-xl md:text-2xl text-slate-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
             >
-              From cloud engineering to business automation, we deliver complete solutions tailored to your enterprise needs.
+              Web development, e-commerce, mobile apps, CRM systems, and business automation all in one place.
             </motion.p>
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8 }}>
