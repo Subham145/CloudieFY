@@ -66,7 +66,7 @@ app.post("/api/contact", async (req, res) => {
   try {
     const requestId = req.headers['x-request-id'];
     const clientIp = req.ip || req.connection.remoteAddress;
-    const { name, email, subject, message } = req.body;
+    const { name, email, phone, subject, message } = req.body;
 
     // Validate required fields
     if (!name || !email || !message) {
@@ -116,7 +116,39 @@ app.post("/api/contact", async (req, res) => {
     // Update IP request count
     recentRequests.push(now);
     ipRequestCount.set(clientIp, recentRequests);
+    
 
+
+    /* ================= ADMIN INQUIRY MAIL ================= */
+
+await transporter.sendMail({
+
+  from: process.env.EMAIL_USER,
+
+  to: "cloudiefyy@gmail.com",
+
+  subject: `🚀 New Inquiry - ${subject}`,
+
+  html: `
+    <div style="font-family: Arial; padding: 20px;">
+
+      <h2>New Contact Inquiry</h2>
+
+      <p><strong>Name:</strong> ${name}</p>
+
+      <p><strong>Email:</strong> ${email}</p>
+
+      <p><strong>Phone:</strong> ${phone}</p>
+
+      <p><strong>Subject:</strong> ${subject}</p>
+
+      <p><strong>Message:</strong></p>
+
+      <p>${message}</p>
+
+    </div>
+  `,
+});
     // Send email to admin
     await transporter.sendMail({
       from: `"Cloudiefy Contact Form" <${process.env.EMAIL_USER}>`,
