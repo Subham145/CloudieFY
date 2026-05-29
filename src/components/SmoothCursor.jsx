@@ -11,23 +11,33 @@ const SmoothCursor = ({
   const rotate = useSpring(0, { stiffness: 300, damping: 30 });
 
   const lastPos = useRef({ x: 0, y: 0 });
+  const rafRef = useRef(0);
+  const latestEvent = useRef(null);
 
   useEffect(() => {
     if (disabled) return;
 
-    const move = (e) => {
+    const update = () => {
+      rafRef.current = 0;
+      const e = latestEvent.current;
+      if (!e) return;
+
       const dx = e.clientX - lastPos.current.x;
       const dy = e.clientY - lastPos.current.y;
-
       const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
 
-      // Use clientX and clientY which are viewport-relative
-      // Add window scroll offset to get absolute position
+      // Smooth follow in absolute page coordinates
       x.set(e.clientX + window.scrollX);
       y.set(e.clientY + window.scrollY);
       rotate.set(angle);
 
       lastPos.current = { x: e.clientX, y: e.clientY };
+    };
+
+    const move = (e) => {
+      latestEvent.current = e;
+      if (rafRef.current) return;
+      rafRef.current = window.requestAnimationFrame(update);
     };
 
     document.body.style.cursor = "none";
@@ -36,6 +46,8 @@ const SmoothCursor = ({
     return () => {
       document.body.style.cursor = "auto";
       window.removeEventListener("mousemove", move);
+      latestEvent.current = null;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [x, y, rotate, disabled]);
 
