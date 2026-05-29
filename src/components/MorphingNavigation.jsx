@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../lib/utils";
 
-export const MorphingNavigation = ({
+const MorphingNavigation = ({
   links,
   onLinkClick,
   initialTop = 72,
@@ -13,132 +13,169 @@ export const MorphingNavigation = ({
   className,
 }) => {
   const navRef = useRef(null);
+
   const [isCompact, setIsCompact] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  /* ================= SCROLL BEHAVIOUR ================= */
+  /* MOBILE DETECTION */
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () =>
+      window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  /* SCROLL */
   useEffect(() => {
     const onScroll = () => {
       setIsCompact(window.scrollY > scrollThreshold);
-      setIsOpen(false);
     };
+
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () =>
+      window.removeEventListener("scroll", onScroll);
   }, [scrollThreshold]);
 
-  /* ================= CLOSE ON OUTSIDE CLICK ================= */
-  useEffect(() => {
-    const handler = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
+  const showHamburger = isMobile || isCompact;
 
   return (
     <>
-      {/* ===== BACKDROP BLUR ===== */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* ================= NAV BAR ================= */}
+      {/* NAVBAR */}
       <motion.header
         className={cn(
-          "fixed z-50 w-full flex justify-center",
+          "fixed z-40 w-full flex justify-center",
           className
         )}
-        animate={{ top: isCompact ? compactTop : initialTop }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
+        animate={{
+          top: showHamburger
+            ? compactTop
+            : initialTop,
+        }}
       >
         <motion.nav
           ref={navRef}
-          className={cn(
-            "relative flex items-center justify-center gap-2 px-6 backdrop-blur-xl",
-            "border shadow-lg",
-            "bg-white/70 dark:bg-black/60",
-            "border-slate-200 dark:border-white/10",
-          )}
+          className="
+            relative
+            flex
+            items-center
+            justify-center
+            backdrop-blur-xl
+            border
+            shadow-xl
+            bg-white/80
+            dark:bg-black/70
+            border-slate-200
+            dark:border-white/10
+          "
           animate={{
-            width: isCompact ? 72 : 520,
-            height: isCompact ? 72 : 64,
-            borderRadius: isCompact ? 9999 : 9999,
+            width: showHamburger ? 64 : 520,
+            height: 64,
+            borderRadius: 9999,
           }}
-          transition={{ duration: 0.35, ease: "easeInOut" }}
+          transition={{
+            duration: 0.35,
+          }}
         >
-          {/* ===== DESKTOP LINKS ===== */}
-          <AnimatePresence>
-            {!isCompact &&
-              links.map((link, i) => (
-                <motion.button
-                  key={link.id}
-                  onClick={() => onLinkClick?.(link)}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="
-                    px-4 py-2 text-sm font-semibold
-                    text-slate-700 dark:text-gray-200
-                    hover:text-[#ea005a]
-                    transition-colors
-                  "
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-          </AnimatePresence>
+          {/* DESKTOP NAV */}
+          {!showHamburger &&
+            links.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => onLinkClick?.(link)}
+                className="
+                  px-4 py-2
+                  text-sm
+                  font-semibold
+                  text-slate-700
+                  dark:text-white
+                  hover:text-[#ea005a]
+                  transition
+                "
+              >
+                {link.label}
+              </button>
+            ))}
 
-          {/* ===== COMPACT MENU BUTTON ===== */}
-          {isCompact && (
-            <motion.button
-              onClick={() => setIsOpen((v) => !v)}
+          {/* MOBILE BUTTON */}
+          {showHamburger && (
+            <button
+              onClick={() => setIsOpen(true)}
               className="
-                absolute inset-0 flex items-center justify-center
-                rounded-full
-                text-slate-700 dark:text-white
-                hover:text-[#ea005a]
+                flex
+                flex-col
+                gap-1
+                items-center
+                justify-center
+                w-full
+                h-full
+                text-slate-700
+                dark:text-white
               "
-              whileTap={{ scale: 0.9 }}
             >
-              <div className="flex flex-col gap-1">
-                <span className="w-5 h-[2px] bg-current" />
-                <span className="w-5 h-[2px] bg-current" />
-                <span className="w-5 h-[2px] bg-current" />
-              </div>
-            </motion.button>
+              <span className="w-5 h-[2px] bg-current"></span>
+              <span className="w-5 h-[2px] bg-current"></span>
+              <span className="w-5 h-[2px] bg-current"></span>
+            </button>
           )}
         </motion.nav>
       </motion.header>
 
-      {/* ================= FULLSCREEN MENU ================= */}
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.25 }}
-          >
+          <>
+            {/* BACKDROP */}
             <motion.div
-              className="
-                w-[90%] max-w-sm rounded-3xl p-8
-                bg-white dark:bg-[#0a0a0a]
-                border border-slate-200 dark:border-white/10
-                shadow-2xl
-              "
+              className="fixed inset-0 bg-black/60 backdrop-blur-md z-[9998]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+            />
+
+            {/* MENU */}
+           <motion.div
+  className="
+    fixed
+    top-24
+    left-4
+    right-4
+
+    rounded-3xl
+    p-8
+
+    bg-white
+    dark:bg-[#0a0a0a]
+
+    border
+    border-slate-200
+    dark:border-white/10
+
+    shadow-2xl
+
+    z-[9999]
+  "
+              initial={{
+                opacity: 0,
+                y: -20,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              exit={{
+                opacity: 0,
+                y: -20,
+              }}
             >
-              <div className="flex flex-col gap-5 text-center">
+              <div className="flex flex-col gap-6 items-center">
                 {links.map((link) => (
                   <button
                     key={link.id}
@@ -147,10 +184,12 @@ export const MorphingNavigation = ({
                       onLinkClick?.(link);
                     }}
                     className="
-                      text-xl font-bold
-                      text-slate-800 dark:text-white
+                      text-lg
+                      font-bold
+                      text-slate-800
+                      dark:text-white
                       hover:text-[#ea005a]
-                      transition-colors
+                      transition
                     "
                   >
                     {link.label}
@@ -158,7 +197,7 @@ export const MorphingNavigation = ({
                 ))}
               </div>
             </motion.div>
-          </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

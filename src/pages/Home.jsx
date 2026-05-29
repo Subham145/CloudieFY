@@ -195,8 +195,10 @@ const Home = () => {
                 lg:text-7xl
                 font-black
                 mb-8
-                tracking-[-4px]
-                leading-[0.95]
+                tracking-[-1px]
+
+                leading-[1.15]
+                md:leading-[1]
                 max-w-6xl
                 mx-auto
               "
