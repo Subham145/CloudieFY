@@ -12,7 +12,6 @@ import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import SmoothCursor from "./components/SmoothCursor";
 import ChatBot from "./components/ChatBot";
 import InteractiveGridBackground from "./components/InteractiveGridBackground";
 
@@ -76,9 +75,6 @@ function App() {
 
       {/* Scroll Top */}
       <ScrollToTop />
-
-      {/* Smooth Cursor */}
-      <SmoothCursor />
 
       {/* Main Wrapper */}
       <div
