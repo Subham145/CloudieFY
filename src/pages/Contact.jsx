@@ -9,10 +9,24 @@ import {
   MessageCircle,
   CheckCircle,
   Linkedin,
-  MessageSquare
+  MessageSquare,
+  Navigation
 } from 'lucide-react';
 
 const Contact = () => {
+
+  /* ================= OFFICE LOCATION ================= */
+
+  const officeAddress =
+    '108, Orange Business Park, Bhawarkua, Indore, Madhya Pradesh - 452001';
+
+  const googleMapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    officeAddress
+  )}`;
+
+  const googleMapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
+    officeAddress
+  )}&output=embed`;
 
   /* ================= STATES ================= */
 
@@ -118,9 +132,9 @@ const Contact = () => {
     {
       icon: MapPin,
       title: 'Visit Us',
-      primary:
-        '108, Orange Business Park, Bhawarkua, Indore, Madhya Pradesh - 452001',
-      description: 'Located in the heart of Indore'
+      primary: officeAddress,
+      description: 'Located in the heart of Indore',
+      href: googleMapsDirectionsUrl
     },
 
     {
@@ -493,84 +507,114 @@ const Contact = () => {
                 lg:block
               " />
 
-              {contactInfo.map((info, index) => (
+              {contactInfo.map((info, index) => {
 
-                <motion.div
-                  key={index}
-                  whileHover={{
-                    y: -5,
-                  }}
-                  className="
-                    flex
-                    items-start
-                    space-x-6
-                    p-6
-                    rounded-3xl
-                    bg-white/70
-                    dark:bg-[#111111]/80
-                    border
-                    border-slate-100
-                    dark:border-slate-800
-                    backdrop-blur-xl
-                    transition-all
-                    duration-300
-                    hover:border-[#ea005a]/20
-                    hover:shadow-[0_20px_60px_rgba(234,0,90,0.08)]
-                  "
-                >
+                const cardClassName = `
+                  flex
+                  items-start
+                  space-x-6
+                  p-6
+                  rounded-3xl
+                  bg-white/70
+                  dark:bg-[#111111]/80
+                  border
+                  border-slate-100
+                  dark:border-slate-800
+                  backdrop-blur-xl
+                  transition-all
+                  duration-300
+                  hover:border-[#ea005a]/20
+                  hover:shadow-[0_20px_60px_rgba(234,0,90,0.08)]
+                `;
 
-                  <div className="
-                    bg-[#ea005a]/10
-                    p-4
-                    rounded-2xl
-                    text-[#ea005a]
-                    shadow-sm
-                  ">
-                    <info.icon size={28} />
-                  </div>
+                const cardContent = (
+                  <>
 
-                  <div className="flex-1">
-
-                    <h3 className="
-                      text-xl
-                      font-bold
-                      text-slate-900
-                      dark:text-white
-                      mb-2
-                    ">
-                      {info.title}
-                    </h3>
-
-                    <p className="
+                    <div className="
+                      bg-[#ea005a]/10
+                      p-4
+                      rounded-2xl
                       text-[#ea005a]
-                      font-semibold
-                      text-lg
+                      shadow-sm
                     ">
-                      {info.primary}
-                    </p>
+                      <info.icon size={28} />
+                    </div>
 
-                    {info.secondary && (
-                      <p className="
-                        text-slate-500
-                        dark:text-gray-400
+                    <div className="flex-1">
+
+                      <h3 className="
+                        text-xl
+                        font-bold
+                        text-slate-900
+                        dark:text-white
+                        mb-2
                       ">
-                        {info.secondary}
+                        {info.title}
+                      </h3>
+
+                      <p className="
+                        text-[#ea005a]
+                        font-semibold
+                        text-lg
+                      ">
+                        {info.primary}
                       </p>
-                    )}
 
-                    <p className="
-                      text-sm
-                      text-slate-400
-                      mt-2
-                    ">
-                      {info.description}
-                    </p>
+                      {info.secondary && (
+                        <p className="
+                          text-slate-500
+                          dark:text-gray-400
+                        ">
+                          {info.secondary}
+                        </p>
+                      )}
 
-                  </div>
+                      <p className="
+                        text-sm
+                        text-slate-400
+                        mt-2
+                      ">
+                        {info.description}
+                      </p>
 
-                </motion.div>
+                    </div>
 
-              ))}
+                  </>
+                );
+
+                if (info.href) {
+
+                  return (
+                    <motion.a
+                      key={index}
+                      href={info.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{
+                        y: -5,
+                      }}
+                      className={cardClassName}
+                    >
+                      {cardContent}
+                    </motion.a>
+                  );
+                }
+
+                return (
+
+                  <motion.div
+                    key={index}
+                    whileHover={{
+                      y: -5,
+                    }}
+                    className={cardClassName}
+                  >
+                    {cardContent}
+                  </motion.div>
+
+                );
+
+              })}
 
               {/* ================= SOCIALS ================= */}
 
@@ -662,6 +706,78 @@ const Contact = () => {
             </motion.div>
 
           </div>
+
+        </div>
+
+      </section>
+
+      {/* ================= MAP ================= */}
+
+      <section className="pb-24 relative">
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="
+              rounded-3xl
+              overflow-hidden
+              border
+              border-slate-100
+              dark:border-slate-800
+              shadow-2xl
+              relative
+            "
+          >
+
+            <iframe
+              title="CloudieFY Office Location"
+              src={googleMapsEmbedUrl}
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full grayscale-0 dark:grayscale dark:opacity-80"
+            />
+
+            <a
+              href={googleMapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                absolute
+                bottom-6
+                left-6
+                right-6
+                sm:left-auto
+                sm:right-6
+                sm:w-auto
+                bg-[#ea005a]
+                hover:bg-[#c4004c]
+                text-white
+                font-bold
+                px-6
+                py-4
+                rounded-2xl
+                flex
+                items-center
+                justify-center
+                gap-2
+                shadow-[0_15px_50px_rgba(234,0,90,0.35)]
+                transition-all
+                duration-300
+                hover:scale-[1.02]
+              "
+            >
+              <Navigation size={20} />
+              Get Directions
+            </a>
+
+          </motion.div>
 
         </div>
 
