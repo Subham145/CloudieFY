@@ -71,7 +71,7 @@ const About = () => {
           <h2 className="text-4xl font-bold mb-16 text-center">Why Work With Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Code, title: 'Technical Expertise', desc: 'We build websites, business software, CRM, ERP and integrations around each project's real operational needs.' },
+              { icon: Code, title: 'Technical Expertise', desc: 'We build websites, business software, CRM, ERP and integrations around each project’s real operational needs.' },
               { icon: Shield, title: 'Security First', desc: 'We consider access, data handling, maintainability and operational needs as part of each agreed project scope.' },
               { icon: Award, title: 'Proven Results', desc: 'Our solutions are designed to support the day-to-day processes of growing businesses.' }
             ].map((item, i) => (
