@@ -23,6 +23,9 @@ import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import DataDeletion from "./pages/DataDeletion";
 
 /* ================= ROUTES ================= */
 
@@ -50,15 +53,13 @@ const AnimatedRoutes = () => {
           element={<Portfolio />}
         />
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+        <Route path="/about" element={<About />} />
+        <Route path="/about-us" element={<About />} />
 
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/data-deletion" element={<DataDeletion />} />
 
       </Routes>
 
