@@ -39,6 +39,10 @@ const quickLinks = [
   { label: "Portfolio", path: "/portfolio" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
+  { label: "About Us", path: "/about-us" },
+  { label: "Privacy Policy", path: "/privacy-policy" },
+  { label: "Terms & Conditions", path: "/terms-and-conditions" },
+  { label: "Data Deletion", path: "/data-deletion" },
 ];
 
 const socialLinks = [
@@ -325,7 +329,7 @@ const Footer = () => {
 
           {/* Email */}
           <motion.a
-            href="mailto:cloudiefyy@gmail.com"
+            href="mailto:info@cloudiefy.com"
             whileHover={{
               y: -5,
             }}
@@ -369,7 +373,7 @@ const Footer = () => {
               </p>
 
               <h4 className="font-bold text-slate-900 dark:text-white">
-                cloudiefyy@gmail.com
+                info@cloudiefy.com
               </h4>
             </div>
 
