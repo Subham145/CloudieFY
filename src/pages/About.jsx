@@ -17,7 +17,7 @@ const About = () => {
 
   return (
     <div className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white pt-20 transition-colors duration-300">
-      <Seo title="About Cloudiefy | Cloudiefy Innovations Pvt. Ltd." description="Learn about Cloudiefy Innovations Pvt. Ltd., an Indore-based technology company building software, CRM, ERP and business automation solutions." path="/about-us" />
+      <Seo title="About Cloudiefy | Cloudiefy Innovations Pvt. Ltd." description="Learn about Cloudiefy Innovations Pvt. Ltd., an Indore-based technology company building business software, CRM, Jewellarify ERP integrations and WhatsApp Business automation solutions." path="/about-us" />
       
       {/* Hero Section with Animated Blobs */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-20">
@@ -35,7 +35,68 @@ const About = () => {
             About<br /><span className="text-[#ea005a]">CloudieFY</span>
           </motion.h1>
           <p className="text-xl md:text-2xl text-slate-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Cloudiefy Innovations Pvt. Ltd. builds practical software, CRM, ERP and automation solutions that help businesses simplify operations and grow.
+            Cloudiefy Innovations Pvt. Ltd. is an Indore-based technology company that builds business software, CRM and ERP platforms, e-commerce systems and automation solutions. Our work includes customer-authorised WhatsApp Business Platform / Cloud API integrations that help businesses connect messaging workflows with their operational systems.
+          </p>
+        </div>
+      </section>
+
+      {/* WhatsApp and Business Software */}
+      <section className="py-24 border-t border-slate-100 dark:border-slate-900">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-14">
+            <p className="text-sm font-semibold tracking-widest uppercase text-[#ea005a] mb-3">Business technology and automation</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-5">Connected business workflows</h2>
+            <p className="text-lg text-slate-600 dark:text-gray-400 leading-relaxed">
+              We help businesses connect customer conversations, operational software and day-to-day workflows through custom integrations and automation.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <MessageSquare className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">WhatsApp Business Platform</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                Where included in the agreed project scope, we implement direct WhatsApp Business Platform / Cloud API connectivity, webhook processing, template messaging workflows and delivery-status handling using customer-authorised Meta assets.
+              </p>
+            </article>
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <Users className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">Business onboarding and authorisation</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                For projects that have it enabled, Meta Embedded Signup can help a business administrator connect its WhatsApp Business Account and grant the permissions needed by the integration. Availability depends on the relevant Meta app, permissions and onboarding configuration.
+              </p>
+            </article>
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <Zap className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">Messaging automation</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                Customer-authorised workflows can connect enquiries, reminders, notifications and service updates with business processes. Customers remain responsible for opt-in, recipient lists, message content and compliance with Meta messaging policies.
+              </p>
+            </article>
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <Code className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">CRM and ERP integration</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                We build and integrate CRM and ERP workflows so business teams can work with customer records, enquiries and operational information in a connected system.
+              </p>
+            </article>
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <Award className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">Jewellarify ERP</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                Jewellarify ERP is Cloudiefy's jewellery-business ERP product. Where separately agreed, integrations can connect customer communication and reminders with relevant jewellery retail workflows.
+              </p>
+            </article>
+            <article className="p-7 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0a0a0a]">
+              <Shield className="text-[#ea005a] mb-5" size={30} />
+              <h3 className="text-xl font-bold mb-3">Customer-controlled access</h3>
+              <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+                Business administrators choose the assets and permissions they authorise. Integration scope, account eligibility and available features depend on the customer's setup and Meta's platform requirements.
+              </p>
+            </article>
+          </div>
+          <p className="text-sm text-slate-500 dark:text-gray-400 mt-8 text-center leading-relaxed">
+            WhatsApp Business Platform and Meta are operated by Meta Platforms, Inc. Their terms, approval processes, pricing, availability and messaging policies apply independently of Cloudiefy.
           </p>
         </div>
       </section>

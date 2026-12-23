@@ -173,6 +173,8 @@ const Contact = () => {
   return (
 
     <div className="pt-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300 overflow-hidden">
+      <Seo title="Contact Cloudiefy | WhatsApp Business API & Technical Support" description="Contact Cloudiefy Innovations Pvt. Ltd. in Indore for WhatsApp Business Platform integrations, CRM, ERP, software development and technical support." path="/contact" />
+      <Seo title="Contact Cloudiefy | WhatsApp Business API & Technical Support" description="Contact Cloudiefy Innovations Pvt. Ltd. in Indore for WhatsApp Business Platform integrations, CRM, ERP, software and technical support enquiries." path="/contact" />
 
       {/* ================= HERO ================= */}
 
@@ -712,6 +714,29 @@ const Contact = () => {
 
         </div>
 
+      </section>
+
+      {/* ================= WHATSAPP API SUPPORT ================= */}
+      <section className="pb-20 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-7 md:p-10">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold tracking-widest uppercase text-[#ea005a] mb-3">Business messaging support</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">WhatsApp Business API enquiries</h2>
+              <p className="text-slate-600 dark:text-slate-300 leading-7 mb-6">
+                For enquiries about a customer-authorised WhatsApp Business Platform / Cloud API integration, API onboarding, webhooks, message templates, CRM or ERP workflows, contact our team using the official email or phone details below. Please do not send Meta passwords, access tokens or secret keys by email or through this form.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href="mailto:info@cloudiefy.com?subject=WhatsApp%20Business%20API%20Technical%20Support" className="inline-flex justify-center items-center gap-2 rounded-xl bg-[#ea005a] px-5 py-3 text-white font-semibold hover:bg-[#c4004c] transition-colors">
+                  <Mail size={18} /> Email technical support
+                </a>
+                <a href="tel:+917223039329" className="inline-flex justify-center items-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 px-5 py-3 text-slate-800 dark:text-white font-semibold hover:border-[#ea005a] transition-colors">
+                  <Phone size={18} /> Call +91 7223039329
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ================= MAP ================= */}
