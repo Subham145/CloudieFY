@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Target, Users, Zap, Award, Code, Shield, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
 
 const About = () => {
 
@@ -16,6 +17,7 @@ const About = () => {
 
   return (
     <div className="bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white pt-20 transition-colors duration-300">
+      <Seo title="About Cloudiefy | Cloudiefy Innovations Pvt. Ltd." description="Learn about Cloudiefy Innovations Pvt. Ltd., an Indore-based technology company building software, CRM, ERP and business automation solutions." path="/about-us" />
       
       {/* Hero Section with Animated Blobs */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-20">
@@ -33,7 +35,7 @@ const About = () => {
             About<br /><span className="text-[#ea005a]">CloudieFY</span>
           </motion.h1>
           <p className="text-xl md:text-2xl text-slate-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            We simplify enterprise cloud transformation through strategic guidance and expert execution.
+            Cloudiefy Innovations Pvt. Ltd. builds practical software, CRM, ERP and automation solutions that help businesses simplify operations and grow.
           </p>
         </div>
       </section>
@@ -69,9 +71,9 @@ const About = () => {
           <h2 className="text-4xl font-bold mb-16 text-center">Why Work With Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Code, title: 'Technical Expertise', desc: 'Hands-on architects with a proven enterprise track record across multi-cloud environments.' },
-              { icon: Shield, title: 'Security First', desc: 'Implementing HIPAA, SOC 2, and ISO 27001 certified practices in every deployment.' },
-              { icon: Award, title: 'Proven Results', desc: 'Over 150 successful implementations with measurable ROI and cost optimization.' }
+              { icon: Code, title: 'Technical Expertise', desc: 'We build websites, business software, CRM, ERP and integrations around each project's real operational needs.' },
+              { icon: Shield, title: 'Security First', desc: 'We consider access, data handling, maintainability and operational needs as part of each agreed project scope.' },
+              { icon: Award, title: 'Proven Results', desc: 'Our solutions are designed to support the day-to-day processes of growing businesses.' }
             ].map((item, i) => (
               <div key={i} className="p-8 rounded-3xl border border-slate-100 dark:border-slate-800 hover:border-[#ea005a]/50 transition-colors bg-white dark:bg-[#0a0a0a]">
                 <item.icon className="text-[#ea005a] mb-6" size={32} />
