@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2, ClipboardCopy, Search, ShieldCheck } from "lucide-react";
 import Seo from "../components/Seo";
 
@@ -6,6 +6,8 @@ const fieldClass = "w-full rounded-xl border border-slate-200 dark:border-white/
 const labelClass = "block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2";
 
 export default function DataDeletion() {
+  const [metaConfirmation, setMetaConfirmation] = useState(null);
+  const [metaConfirmationError, setMetaConfirmationError] = useState("");
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", whatsappNumber: "", businessName: "", requestType: "personal_data_deletion", details: "", website: "" });
   const [tracking, setTracking] = useState({ requestReference: "", trackingToken: "" });
   const [result, setResult] = useState(false);
@@ -15,6 +17,37 @@ export default function DataDeletion() {
   const [lookupResult, setLookupResult] = useState(null);
   const [lookupError, setLookupError] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const confirmationCode = params.get("confirmation_code");
+    if (!confirmationCode) return undefined;
+
+    const controller = new AbortController();
+    async function loadMetaConfirmation() {
+      try {
+        const query = new URLSearchParams({ confirmation_code: confirmationCode });
+        const response = await fetch("/api/meta-data-deletion-status?" + query.toString(), {
+          method: "GET",
+          signal: controller.signal,
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.message || "We could not find this Meta deletion confirmation.");
+        }
+        setMetaConfirmation(payload);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setMetaConfirmationError(error.message || "Unable to check the deletion status.");
+        }
+      } finally {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+      }
+    }
+
+    loadMetaConfirmation();
+    return () => controller.abort();
+  }, []);
+
   const updateForm = (e) => setForm((v) => ({ ...v, [e.target.name]: e.target.value }));
   const updateLookup = (e) => setLookup((v) => ({ ...v, [e.target.name]: e.target.value }));
 
