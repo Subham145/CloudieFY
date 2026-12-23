@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cleanString, getSql, isValidEmail, readBody, sendMethodNotAllowed, sendServerError } from "./_db.js";
 
-const allowedTypes = new Set(["personal_data_deletion", "whatsapp_data_deletion", "account_deletion", "other"]);
+const allowedTypes = new Set(["personal_data_deletion", "whatsapp_data_deletion", "whatsapp_account_disconnection", "account_deletion", "other"]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return sendMethodNotAllowed(res);
