@@ -12,7 +12,7 @@ function verifySignedRequest(signedRequest, appSecret) {
 
   const suppliedSignature = decodeBase64Url(parts[0]);
   const payloadBuffer = decodeBase64Url(parts[1]);
-  const expectedSignature = createHmac("sha256", appSecret).update(payloadBuffer).digest();
+  const expectedSignature = createHmac("sha256", appSecret).update(parts[1], "ascii").digest();
 
   if (
     suppliedSignature.length !== expectedSignature.length ||
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const confirmationCode = randomBytes(32).toString("base64url");
+    const confirmationCode = randomBytes(24).toString("hex");
     const confirmationHash = createHash("sha256").update(confirmationCode).digest("hex");
     const metaUserHash = createHash("sha256")
       .update(String(payload.user_id))
