@@ -173,6 +173,7 @@ const Contact = () => {
   return (
 
     <div className="pt-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300 overflow-hidden">
+      <Seo title="Contact Cloudiefy | WhatsApp Business API & Technical Support" description="Contact Cloudiefy Innovations Pvt. Ltd. in Indore for WhatsApp Business Platform integrations, CRM, ERP, software development and technical support." path="/contact" />
       <Seo title="Contact Cloudiefy | WhatsApp Business API & Technical Support" description="Contact Cloudiefy Innovations Pvt. Ltd. in Indore for WhatsApp Business Platform integrations, CRM, ERP, software and technical support enquiries." path="/contact" />
 
       {/* ================= HERO ================= */}
