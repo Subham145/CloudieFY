@@ -33,7 +33,7 @@ const faqResponses = {
     "Yes — we develop scalable e-commerce platforms with Razorpay, PhonePe, inventory management, admin dashboards, and analytics.",
 
   contact:
-    "You can contact us directly at cloudiefyy@gmail.com or call +91 7223039329.",
+    "You can contact us directly at info@cloudiefy.com or call +91 7223039329.",
 };
 
 /* ================= INITIAL MESSAGES ================= */
@@ -469,7 +469,7 @@ const ChatBot = () => {
               ">
 
                 <a
-                  href="mailto:cloudiefyy@gmail.com"
+                  href="mailto:info@cloudiefy.com"
                   className="flex items-center gap-2 hover:text-[#ea005a]"
                 >
                   <Mail size={15} />
