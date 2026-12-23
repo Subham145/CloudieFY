@@ -30,7 +30,8 @@
     "resend": "^6.6.0",
     "swiper": "^12.2.0",
     "three": "^0.182.0",
-    "vanta": "^0.5.24"
+    "vanta": "^0.5.24",
+    "@neondatabase/serverless": "^1.2.2"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",
