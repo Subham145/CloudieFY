@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
 import {
   Mail,
   Phone,
@@ -41,6 +42,7 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const [isLoading, setIsLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   /* ================= INPUT CHANGE ================= */
 
@@ -63,11 +65,12 @@ const Contact = () => {
     if (isLoading || isSubmitted) return;
 
     setIsLoading(true);
+    setSubmitError('');
 
     try {
 
       const response = await fetch(
-        "http://localhost:3001/api/contact",
+        "/api/contact",
         {
           method: "POST",
 
@@ -81,7 +84,7 @@ const Contact = () => {
 
       const data = await response.json();
 
-      if (data.success) {
+      if (response.ok && data.success) {
 
         setIsSubmitted(true);
 
@@ -95,14 +98,12 @@ const Contact = () => {
 
       } else {
 
-        alert("Something went wrong");
+        setSubmitError(data.message || "Something went wrong. Please try again.");
       }
 
     } catch (error) {
 
-      console.log(error);
-
-      alert("Server Error");
+      setSubmitError(error.message || "Server Error. Please try again later.");
 
     } finally {
 
@@ -117,7 +118,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email Us',
-      primary: 'cloudiefyy@gmail.com',
+      primary: 'info@cloudiefy.com',
       description: 'Get in touch for consultations and support'
     },
 
@@ -126,7 +127,7 @@ const Contact = () => {
       title: 'Call Us',
       primary: '7223039329',
       secondary: '9009499992',
-      description: '24/7 customer support available'
+      description: 'Call our team for business enquiries'
     },
 
     {
@@ -140,9 +141,9 @@ const Contact = () => {
     {
       icon: Clock,
       title: 'Business Hours',
-      primary: 'Mon - Sat: 9:00 AM - 6:00 PM IST',
-      secondary: 'Emergency: 24/7',
-      description: 'Always available for your needs'
+      primary: 'Email us anytime',
+      secondary: 'info@cloudiefy.com',
+      description: 'Our team will respond as soon as possible'
     }
   ];
 
@@ -273,6 +274,8 @@ const Contact = () => {
                   </h2>
 
                 </div>
+
+                {submitError && <p role="alert" className="mb-5 text-sm text-red-600">{submitError}</p>}
 
                 {isSubmitted ? (
 
@@ -682,7 +685,7 @@ const Contact = () => {
                   </a>
 
                   <a
-                    href="mailto:cloudiefyy@gmail.com"
+                    href="mailto:info@cloudiefy.com"
                     className="
                       w-14
                       h-14
