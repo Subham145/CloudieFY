@@ -101,8 +101,10 @@ export default function DataDeletion() {
     <div className="max-w-5xl mx-auto px-5 sm:px-8">
       <div className="max-w-3xl mb-12">
         <p className="text-sm font-semibold tracking-widest uppercase text-[#ea005a] mb-4">Privacy controls</p>
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-5">Data Deletion Request</h1>
-        <p className="text-lg leading-8 text-slate-600 dark:text-slate-300">Ask Cloudiefy Innovations Pvt. Ltd. to review and delete personal information associated with you or your business account, including information connected with a Cloudiefy-supported WhatsApp integration.</p>
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-5">Data Deletion & WhatsApp Account Disconnection</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">Effective date: 23 December 2026</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">Last updated: 23 December 2026</p>
+        <p className="text-lg leading-8 text-slate-600 dark:text-slate-300">Use this page to ask Cloudiefy Innovations Pvt. Ltd. to review deletion of personal information held by Cloudiefy, removal of data processed for your business account, or disconnection of a WhatsApp Business Account from a Cloudiefy-supported integration. A submitted request starts a review; it does not itself disconnect a Meta asset or erase data.</p>
       </div>
 
       {(metaConfirmation || metaConfirmationError) && <section className="mb-8 rounded-2xl border border-slate-200 dark:border-white/10 p-6">
@@ -145,11 +147,12 @@ export default function DataDeletion() {
               <select className={fieldClass} id="requestType" name="requestType" value={form.requestType} onChange={updateForm} required>
                 <option value="personal_data_deletion">Delete my personal information</option>
                 <option value="whatsapp_data_deletion">Delete information connected with a WhatsApp integration</option>
+                <option value="whatsapp_account_disconnection">Disconnect my WhatsApp Business Account from a Cloudiefy integration</option>
                 <option value="account_deletion">Delete my Cloudiefy account or service records</option>
                 <option value="other">Other privacy request</option>
               </select>
             </div>
-            <div><label className={labelClass} htmlFor="details">Additional details (optional)</label><textarea className={fieldClass} id="details" name="details" rows={5} maxLength={2000} value={form.details} onChange={updateForm} placeholder="Tell us which service or account this request relates to." /></div>
+            <div><label className={labelClass} htmlFor="details">Additional details (optional)</label><textarea className={fieldClass} id="details" name="details" rows={5} maxLength={2000} value={form.details} onChange={updateForm} placeholder="Tell us which Cloudiefy service, business account or WhatsApp Business Account this request relates to. Do not include passwords or access tokens." /></div>
             <div className="hidden" aria-hidden="true"><label htmlFor="website">Leave this field empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={updateForm} /></div>
             {requestError && <p role="alert" className="text-sm text-red-600">{requestError}</p>}
             <button disabled={busy} type="submit" className="w-full rounded-xl bg-[#ea005a] hover:bg-[#c4004c] disabled:opacity-60 text-white font-bold py-4">{busy ? "Submitting request…" : "Submit deletion request"}</button>
@@ -162,9 +165,10 @@ export default function DataDeletion() {
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">What happens next?</h2>
             <ol className="space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-300 list-decimal pl-5">
               <li>We record your request and provide a reference and private tracking token.</li>
-              <li>We may contact you to verify identity, authority or the relevant business account.</li>
-              <li>We review the systems and records covered by the request. Some records may need to be retained where law or a valid business requirement requires it.</li>
-              <li>We update the request status as the review progresses.</li>
+              <li>We may contact you to verify identity, authority, business ownership and the WhatsApp Business Account or phone number involved.</li>
+              <li>For a disconnection request, we review the customer-authorised integration and the requested asset. For a deletion request, we identify information held by Cloudief and relevant service providers that can be acted on under our control and the customer agreement.</li>
+              <li>Some information may need to be retained where law, security, accounting or dispute requirements apply. Data held in Meta-controlled systems must be addressed through Meta\u2019s own processes.</li>
+              <li>We update the request status as the review progresses and provide confirmation when the work covered by our control has been completed. A request is not marked complete merely because it was received.</li>
             </ol>
           </section>
           <section className="rounded-3xl border border-slate-200 dark:border-white/10 p-6 sm:p-8">
@@ -185,7 +189,7 @@ export default function DataDeletion() {
           </section>
         </div>
       </div>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mt-10 leading-6">Need help? Email <a className="text-[#ea005a] font-semibold" href="mailto:info@cloudiefy.com">info@cloudiefy.com</a>. Read our <a className="text-[#ea005a] font-semibold" href="/privacy-policy">Privacy Policy</a> for more information.</p>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mt-10 leading-6">Need help or request WhatsApp API technical support? Email <a className="text-[#ea005a] font-semibold" href="mailto:info@cloudiefy.com?subject=WhatsApp%20API%20Privacy%20or%20Disconnection%20Request">info@cloudiefy.com</a> or call +91 7223039329 / +91 9009499992. Read our <a className="text-[#ea005a] font-semibold" href="/privacy-policy">Privacy Policy</a> for more information.</p>
     </div>
   </main>;
 }
