@@ -105,6 +105,17 @@ export default function DataDeletion() {
         <p className="text-lg leading-8 text-slate-600 dark:text-slate-300">Ask Cloudiefy Innovations Pvt. Ltd. to review and delete personal information associated with you or your business account, including information connected with a Cloudiefy-supported WhatsApp integration.</p>
       </div>
 
+      {(metaConfirmation || metaConfirmationError) && <section className="mb-8 rounded-2xl border border-slate-200 dark:border-white/10 p-6">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Meta data deletion status</h2>
+        {metaConfirmation && <>
+          <p className="text-slate-700 dark:text-slate-200">Status: <strong>{metaConfirmation.status.replaceAll("_", " ")}</strong></p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">Request received {new Date(metaConfirmation.createdAt).toLocaleString()}.</p>
+          {metaConfirmation.completedAt && <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Completed {new Date(metaConfirmation.completedAt).toLocaleString()}.</p>}
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-3">This page reports workflow progress. A pending status does not mean the data has already been deleted.</p>
+        </>}
+        {metaConfirmationError && <p role="alert" className="text-sm text-red-600">{metaConfirmationError}</p>}
+      </section>}
+
       <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-start">
         <section className="rounded-3xl border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-sm">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Submit a request</h2>
