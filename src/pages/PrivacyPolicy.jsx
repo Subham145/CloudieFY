@@ -39,23 +39,28 @@ export default function PrivacyPolicy() {
         <p>The database region stated above describes the provisioned Neon database only; it is not a representation that every provider or every processing activity is located in Singapore. Depending on the service used, providers may process information in other locations.</p>
         <p>We do not sell personal information. We may disclose information to a provider supporting the relevant service, where required by law, or where reasonably necessary to protect rights, users or systems.</p>
       </Section>
-      <Section title="6. Retention">
+      <Section title="6. Cookies, analytics and embedded services">
+        <p>The website currently loads Google Analytics to understand general website traffic and improve the site. Google Analytics may use cookies or similar technologies and may process technical information such as browser, device, page and interaction data. Google provides information about its processing in its own privacy documentation. You can manage cookies through your browser settings and use Google's available controls where applicable.</p>
+        <p>The Contact page embeds a Google Maps map to show our office location. When the map is loaded, your browser connects to Google and Google may receive technical information such as your IP address and browser data under Google's terms and privacy policy. You can choose not to load or interact with the embedded map.</p>
+        <p>The website's FAQ chatbot currently generates its suggested responses locally in your browser. Its messages are not submitted to a Cloudiefy chatbot server by the current implementation.</p>
+      </Section>
+      <Section title="7. Retention">
         <p>We retain information for as long as reasonably necessary for the purpose for which it was collected, including responding to you, completing a verified request, maintaining required business records, resolving disputes and meeting legal obligations. Information processed on behalf of a business customer is also handled according to the applicable service agreement and customer instructions.</p>
         <p>Cloudiefy is formalising service-specific retention periods. We do not publish a fixed number of days in this policy until those periods have been confirmed for the relevant systems and records. Where information is no longer needed, we take steps to delete or otherwise dispose of it, subject to applicable legal and operational exceptions.</p>
       </Section>
-      <Section title="7. Security">
+      <Section title="8. Security">
         <p>We use reasonable operational and technical measures appropriate to the systems and information involved. No internet transmission or storage system can be guaranteed to be completely secure. Please contact us promptly if you believe information submitted to Cloudiefy has been exposed or misused.</p>
       </Section>
-      <Section title="8. Your choices and requests">
+      <Section title="9. Your choices and requests">
         <p>You may contact us to request access, correction or deletion of information Cloudiefy holds about you, subject to applicable law and verification of your identity or authority. Use our <Link className="text-[#ea005a] font-semibold" to="/data-deletion">Data Deletion Request</Link> page to submit and track a deletion request.</p>
       </Section>
-      <Section title="9. Children">
+      <Section title="10. Children">
         <p>Our website and business services are intended for organisations and adults acting in a professional or business capacity. We do not knowingly seek to collect children's personal information through our general enquiry forms.</p>
       </Section>
-      <Section title="10. Changes to this policy">
+      <Section title="11. Changes to this policy">
         <p>We may update this policy as our services, systems or legal requirements change. The latest version will be published on this page with its updated date.</p>
       </Section>
-      <Section title="11. Contact">
+      <Section title="12. Contact">
         <p>Cloudiefy Innovations Pvt. Ltd.<br />108, Orange Business Park, Bhawarkua, Indore, Madhya Pradesh – 452001, India<br />Email: <a className="text-[#ea005a] font-semibold" href="mailto:info@cloudiefy.com">info@cloudiefy.com</a><br />Phone: +91 7223039329 / +91 9009499992</p>
       </Section>
       <div className="pt-6 border-t border-slate-200 dark:border-white/10 text-sm text-slate-500 dark:text-slate-400">
